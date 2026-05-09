@@ -199,7 +199,7 @@ export default function MissionsPage() {
       </motion.div>
 
       {/* Stats */}
-      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="grid grid-cols-4 gap-4">
+      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {[
           { label: "Total", value: total, color: "text-white" },
           { label: "Active", value: missions.filter(m => m.status === "IN_PROGRESS").length, color: "text-blue-400" },

@@ -130,4 +130,43 @@
     background: linear-gradient(135deg, rgba(245,158,11,0.05) 0%, transparent 60%);
     pointer-events: none;
   }
+
+  /* Mobile touch target — minimum 44px */
+  .touch-target {
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Active press states for mobile */
+  .active\:scale-95:active {
+    transform: scale(0.95);
+  }
+  .active\:bg-white\/8:active {
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* iOS safe area & mobile overrides */
+@supports (padding-top: env(safe-area-inset-top)) {
+  body {
+    /* Prevent content from going under the notch */
+    padding-top: env(safe-area-inset-top);
+  }
+}
+
+/* Hide scrollbars on mobile for cleaner look */
+@media (max-width: 768px) {
+  ::-webkit-scrollbar {
+    display: none;
+  }
+  * {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+  }
+  input, textarea, select {
+    font-size: 16px !important; /* Prevent iOS zoom on focus */
+  }
 }
