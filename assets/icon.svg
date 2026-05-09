@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Background -->
+  <rect width="1024" height="1024" fill="#0B0F1A" rx="230"/>
+
+  <!-- Outer glow ring -->
+  <circle cx="512" cy="512" r="380" fill="none" stroke="#F59E0B" stroke-width="3" opacity="0.2"/>
+  <circle cx="512" cy="512" r="340" fill="none" stroke="#F59E0B" stroke-width="1.5" opacity="0.1"/>
+
+  <!-- Shield shape -->
+  <path d="M512 180 L720 260 L720 480 C720 620 620 720 512 760 C404 720 304 620 304 480 L304 260 Z"
+        fill="#0F1628" stroke="#F59E0B" stroke-width="6" opacity="0.95"/>
+
+  <!-- Shield inner highlight -->
+  <path d="M512 220 L690 290 L690 480 C690 605 602 698 512 734 C422 698 334 605 334 480 L334 290 Z"
+        fill="none" stroke="#F59E0B" stroke-width="2" opacity="0.3"/>
+
+  <!-- Gold "O" lettermark -->
+  <text x="512" y="560"
+        font-family="system-ui, -apple-system, sans-serif"
+        font-weight="900"
+        font-size="280"
+        fill="#F59E0B"
+        text-anchor="middle"
+        dominant-baseline="middle"
+        letter-spacing="-10">O</text>
+
+  <!-- Small "S" subscript -->
+  <text x="640" y="600"
+        font-family="system-ui, -apple-system, sans-serif"
+        font-weight="700"
+        font-size="100"
+        fill="#F59E0B"
+        text-anchor="middle"
+        opacity="0.7">S</text>
+
+  <!-- Corner dots decoration -->
+  <circle cx="380" cy="380" r="8" fill="#F59E0B" opacity="0.4"/>
+  <circle cx="644" cy="380" r="8" fill="#F59E0B" opacity="0.4"/>
+</svg>

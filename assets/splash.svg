@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2732" height="2732" viewBox="0 0 2732 2732">
+  <!-- Background -->
+  <rect width="2732" height="2732" fill="#0B0F1A"/>
+
+  <!-- Subtle grid pattern -->
+  <defs>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse" opacity="0.04">
+      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#ffffff" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="2732" height="2732" fill="url(#grid)"/>
+
+  <!-- Glow ring behind logo -->
+  <circle cx="1366" cy="1280" r="600" fill="none" stroke="#F59E0B" stroke-width="2" opacity="0.08"/>
+  <circle cx="1366" cy="1280" r="500" fill="none" stroke="#F59E0B" stroke-width="1" opacity="0.05"/>
+
+  <!-- Shield -->
+  <path d="M1366 880 L1730 1020 L1730 1320 C1730 1560 1580 1710 1366 1770 C1152 1710 1002 1560 1002 1320 L1002 1020 Z"
+        fill="#0F1628" stroke="#F59E0B" stroke-width="8" opacity="0.95"/>
+
+  <!-- "O" lettermark -->
+  <text x="1366" y="1400"
+        font-family="system-ui, -apple-system, sans-serif"
+        font-weight="900"
+        font-size="440"
+        fill="#F59E0B"
+        text-anchor="middle"
+        dominant-baseline="middle">O</text>
+
+  <!-- App name -->
+  <text x="1366" y="1920"
+        font-family="system-ui, -apple-system, sans-serif"
+        font-weight="800"
+        font-size="120"
+        fill="#FFFFFF"
+        text-anchor="middle"
+        letter-spacing="12">OVERSEER OS</text>
+
+  <!-- Tagline -->
+  <text x="1366" y="2060"
+        font-family="system-ui, -apple-system, sans-serif"
+        font-weight="400"
+        font-size="64"
+        fill="#64748b"
+        text-anchor="middle"
+        letter-spacing="6">AI-POWERED LIFE OPERATING SYSTEM</text>
+</svg>

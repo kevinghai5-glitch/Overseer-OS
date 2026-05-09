@@ -1,0 +1,371 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model User {
+  id             String    @id @default(cuid())
+  name           String?
+  email          String?   @unique
+  emailVerified  DateTime?
+  image          String?
+  password       String?
+  timezone       String    @default("America/New_York")
+  dailyResetTime String    @default("00:00")
+  aiTone         AiTone    @default(BALANCED)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  accounts      Account[]
+  sessions      Session[]
+  subscription  Subscription?
+  missions      Mission[]
+  habits        Habit[]
+  habitLogs     HabitLog[]
+  fitnessLogs   FitnessLog[]
+  moneyEntries  MoneyEntry[]
+  businessProjects BusinessProject[]
+  businessMetrics  BusinessMetric[]
+  overseerMessages OverseerMessage[]
+  dailyScores   DailyScore[]
+  xpEvents      XPEvent[]
+}
+
+enum AiTone {
+  BALANCED
+  STRICT
+  RUTHLESS
+}
+
+model Subscription {
+  id                   String             @id @default(cuid())
+  userId               String             @unique
+  stripeCustomerId     String?            @unique
+  stripeSubscriptionId String?            @unique
+  stripePriceId        String?
+  stripeCurrentPeriodEnd DateTime?
+  plan                 SubscriptionPlan   @default(FREE)
+  status               SubscriptionStatus @default(ACTIVE)
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+  user                 User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum SubscriptionPlan {
+  FREE
+  PRO
+  ELITE
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  CANCELED
+  PAST_DUE
+  TRIALING
+  INCOMPLETE
+}
+
+model Mission {
+  id          String         @id @default(cuid())
+  userId      String
+  title       String
+  description String?        @db.Text
+  category    MissionCategory
+  priority    Priority
+  deadline    DateTime?
+  xpReward    Int            @default(50)
+  status      MissionStatus  @default(NOT_STARTED)
+  type        MissionType    @default(DAILY)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  completedAt DateTime?
+  user        User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum MissionCategory {
+  FITNESS
+  MONEY
+  BUSINESS
+  SCHOOL
+  PERSONAL
+  HEALTH
+  RELATIONSHIPS
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum MissionStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+  FAILED
+}
+
+enum MissionType {
+  DAILY
+  WEEKLY
+  LONGTERM
+}
+
+model Habit {
+  id          String      @id @default(cuid())
+  userId      String
+  name        String
+  description String?
+  category    HabitCategory
+  xpReward    Int         @default(20)
+  xpPenalty   Int         @default(10)
+  targetDays  Int         @default(7)
+  isActive    Boolean     @default(true)
+  streak      Int         @default(0)
+  longestStreak Int       @default(0)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  logs        HabitLog[]
+}
+
+enum HabitCategory {
+  FITNESS
+  MINDSET
+  BUSINESS
+  HEALTH
+  LEARNING
+  SOCIAL
+  FINANCE
+}
+
+model HabitLog {
+  id        String   @id @default(cuid())
+  userId    String
+  habitId   String
+  date      DateTime @db.Date
+  completed Boolean  @default(false)
+  note      String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  habit     Habit    @relation(fields: [habitId], references: [id], onDelete: Cascade)
+
+  @@unique([habitId, date])
+}
+
+model FitnessLog {
+  id           String      @id @default(cuid())
+  userId       String
+  date         DateTime    @db.Date
+  type         WorkoutType
+  duration     Int?
+  calories     Int?
+  steps        Int?
+  weight       Float?
+  bodyFat      Float?
+  sleepHours   Float?
+  sleepQuality Int?
+  notes        String?     @db.Text
+  exercises    Json?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  user         User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum WorkoutType {
+  STRENGTH
+  CARDIO
+  HIIT
+  YOGA
+  SPORTS
+  REST
+  OTHER
+}
+
+model MoneyEntry {
+  id          String        @id @default(cuid())
+  userId      String
+  type        MoneyType
+  category    MoneyCategory
+  amount      Float
+  description String
+  date        DateTime      @db.Date
+  recurring   Boolean       @default(false)
+  createdAt   DateTime      @default(now())
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum MoneyType {
+  INCOME
+  EXPENSE
+  INVESTMENT
+  SAVINGS
+  ASSET
+  LIABILITY
+}
+
+enum MoneyCategory {
+  SALARY
+  BUSINESS
+  FREELANCE
+  INVESTMENTS
+  HOUSING
+  FOOD
+  TRANSPORT
+  SUBSCRIPTIONS
+  ENTERTAINMENT
+  HEALTH
+  EDUCATION
+  OTHER
+}
+
+model BusinessProject {
+  id          String        @id @default(cuid())
+  userId      String
+  name        String
+  description String?       @db.Text
+  status      ProjectStatus @default(ACTIVE)
+  revenue     Float         @default(0)
+  target      Float?
+  startDate   DateTime?
+  deadline    DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  metrics     BusinessMetric[]
+}
+
+enum ProjectStatus {
+  PLANNING
+  ACTIVE
+  PAUSED
+  COMPLETED
+  ABANDONED
+}
+
+model BusinessMetric {
+  id        String   @id @default(cuid())
+  userId    String
+  projectId String?
+  type      MetricType
+  value     Float
+  note      String?
+  date      DateTime @db.Date
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project   BusinessProject? @relation(fields: [projectId], references: [id])
+}
+
+enum MetricType {
+  REVENUE
+  LEADS
+  OUTREACH_DMS
+  OUTREACH_EMAILS
+  CONTENT_POSTS
+  SALES_CALLS
+  ORDERS
+  CLIENTS
+}
+
+model OverseerMessage {
+  id        String      @id @default(cuid())
+  userId    String
+  role      MessageRole
+  content   String      @db.Text
+  type      MessageType @default(CHAT)
+  createdAt DateTime    @default(now())
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum MessageRole {
+  USER
+  OVERSEER
+}
+
+enum MessageType {
+  CHAT
+  DAILY_REVIEW
+  WEEKLY_REVIEW
+  PATTERN_DETECTION
+  CALLOUT
+  PLAN
+}
+
+model DailyScore {
+  id               String   @id @default(cuid())
+  userId           String
+  date             DateTime @db.Date
+  score            Int
+  habitScore       Int      @default(0)
+  missionScore     Int      @default(0)
+  fitnessScore     Int      @default(0)
+  businessScore    Int      @default(0)
+  moneyScore       Int      @default(0)
+  xpEarned         Int      @default(0)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+}
+
+model XPEvent {
+  id          String   @id @default(cuid())
+  userId      String
+  amount      Int
+  type        XPType
+  description String
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum XPType {
+  MISSION_COMPLETE
+  HABIT_COMPLETE
+  FITNESS_LOG
+  BUSINESS_ACTION
+  MONEY_LOG
+  STREAK_BONUS
+  LEVEL_UP
+  PENALTY
+  DAILY_BONUS
+}
